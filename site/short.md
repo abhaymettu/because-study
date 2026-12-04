@@ -1,4 +1,4 @@
-Does explaining why a rule exists make Claude Code follow it? I ran four preregistered randomized experiments on Claude Code 2.1.303 with Sonnet 5.5, scored by code.
+I ran four preregistered randomized experiments on Claude Code 2.1.303 with Sonnet 5.5, scored by code.
 
 - A reason written for the rule, against filler, is +0.2 points [-5.2, +5.7], which I read as inconclusive, not null.
 - No wording factor survives correction on average. Capitals come nearest at +2.5 points [+0.2, +4.9], Holm p 0.353.
