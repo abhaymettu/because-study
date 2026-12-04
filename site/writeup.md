@@ -125,7 +125,7 @@ They agree on 92 of 100, including one item a reader flagged. Seven are unclear 
 
 ## What this doesn't settle
 
-This is one model on one CLI version, nine rules picked off the ceiling in pilots, and two synthetic repos. The preregistered tests are claims about rules like these. Nothing here describes a skill already in use.
+This is one model on one CLI version, nine rules picked off the ceiling in pilots, and two synthetic repos. The preregistered tests are claims about rules like these, not about a skill already in use.
 
 - The `aa-` and `zz-` prefixes are artificial.
 - The size of Study 2c's effect belongs to a library of this size and to `zz-` names with no usage.
@@ -138,7 +138,7 @@ You can inspect the git record in the repo, the tags and commit dates, and an au
 
 I rewrote the history once before the public repo existed, to remove account and device identifiers from the sample captures, so the first three tags' hashes changed. By my own check the preregistration files hash to the same git blobs at the new tags.
 
-I also fixed a bug in the frozen analysis after Study 2's first printout, added registered secondaries after reading the family results, and Study 2b stopped 41 runs short on its registered quota stop. Most exploratory analyses the first registration lists weren't run. All of it is in the [deviations log](docs/DEVIATIONS.md).
+I also fixed a bug in the frozen analysis after Study 2's first printout, added registered secondaries after reading the family results, and Study 2b stopped 41 runs short on its registered quota stop. Most exploratory analyses the first registration lists weren't run, and the [deviations log](docs/DEVIATIONS.md) records each change.
 
 ## Prior work
 
