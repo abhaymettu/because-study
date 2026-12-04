@@ -2,7 +2,7 @@
   "kind": "project",
   "title": "because",
   "slug": "because",
-  "gist": "I ran preregistered experiments on what makes Claude Code follow its instructions. Reasons came back inconclusive, no wording factor survives correction on average, and for skills the listing budget in the Claude Code docs controls whether a description reaches the model.",
+  "gist": "Does explaining why a rule exists make Claude Code follow it? Preregistered experiments on the usual instruction advice, and on how skill descriptions reach the model.",
   "summary": "Tells you which edits to a CLAUDE.md or a skill description change what Claude Code does, with the data, the checkers and the harness to rerun them.",
   "repo": "https://github.com/abhaymettu/because-study",
   "hero_image": {
@@ -10,21 +10,54 @@
     "alt": "Line chart of skill load rate at 300 skills with late names. At the CLI's own budget, the minimal description loads at 53% [38, 68] and the long trigger list at 29% [12, 46]. With the budget raised to 100,000 characters, minimal loads at 82% [67, 98] and the trigger list at 99% [97, 100]."
   },
   "headline_numbers": [
-    {"label": "points of skill loading for a long trigger list when the listing budget is raised, 300 skills, late name, registered reading: the budget causes the reversal, and with it raised a long trigger list recovers and is within 10 points of a short description or above it", "value": "+69.8 [+53.7, +85.8]", "command": "make reproduce"},
-    {"label": "points from a real reason against filler across nine rules, registered reading inconclusive", "value": "+0.2 [-5.2, +5.7]", "command": "make reproduce"},
-    {"label": "points of interaction between the budget and the wording at 300 skills", "value": "+40.6 [+22.7, +58.6]", "command": "make reproduce"},
-    {"label": "points from a short plain description over a long trigger list at 300 skills, late name, no usage", "value": "+29.8 [+19.2, +40.3]", "command": "make reproduce"},
-    {"label": "points from a short trigger over a long trigger list at 50 skills, registered reading: costs under 10 points below the budget, near the ceiling", "value": "+2.1 [-2.5, +6.7]", "command": "make reproduce"},
-    {"label": "runs where the listing rule predicts whether the target kept its description, no agent, a check nobody registered", "value": "1,519 of 1,519", "command": "make setup && .venv/bin/python -m analysis.listing_check data/study2 data/study2b data/study2c"}
+    {
+      "label": "points of skill loading for a long trigger list when the listing budget is raised, 300 skills, late name, registered reading: the budget causes the reversal, and with it raised a long trigger list recovers and is within 10 points of a short description or above it",
+      "value": "+69.8 [+53.7, +85.8]",
+      "command": "make reproduce"
+    },
+    {
+      "label": "points from a real reason against filler across nine rules, registered reading inconclusive",
+      "value": "+0.2 [-5.2, +5.7]",
+      "command": "make reproduce"
+    },
+    {
+      "label": "points of interaction between the budget and the wording at 300 skills",
+      "value": "+40.6 [+22.7, +58.6]",
+      "command": "make reproduce"
+    },
+    {
+      "label": "points from a short plain description over a long trigger list at 300 skills, late name, no usage",
+      "value": "+29.8 [+19.2, +40.3]",
+      "command": "make reproduce"
+    },
+    {
+      "label": "points from a short trigger over a long trigger list at 50 skills, registered reading: costs under 10 points below the budget, near the ceiling",
+      "value": "+2.1 [-2.5, +6.7]",
+      "command": "make reproduce"
+    },
+    {
+      "label": "runs where the listing rule predicts whether the target kept its description, no agent, a check nobody registered",
+      "value": "1,519 of 1,519",
+      "command": "make setup && .venv/bin/python -m analysis.listing_check data/study2 data/study2b data/study2c"
+    }
   ],
   "links": [
-    {"label": "Explorer", "href": "https://abhaymettu.github.io/because-study/"},
-    {"label": "Paper", "href": "https://github.com/abhaymettu/because-study/blob/main/paper/because.pdf"},
-    {"label": "DOI", "href": "https://doi.org/10.5281/zenodo.23898121"}
+    {
+      "label": "Explorer",
+      "href": "https://abhaymettu.github.io/because-study/"
+    },
+    {
+      "label": "Paper",
+      "href": "https://github.com/abhaymettu/because-study/blob/main/paper/because.pdf"
+    },
+    {
+      "label": "DOI",
+      "href": "https://doi.org/10.5281/zenodo.23898121"
+    }
   ],
   "site": {
     "eyebrow": "Preregistered experiments · four studies · Claude Code 2.1.303 · MIT",
-    "blurb": "Anyone who writes a CLAUDE.md or a skill gets plenty of advice about wording, and I ran four preregistered experiments on Claude Code to see which of it changes anything. A reason written for the rule reads as inconclusive at +0.2 points [-5.2, +5.7], and no wording factor survives correction on average, though single rules do move in a post hoc look. For skills, a long description on a never-used skill that sorts after the listing budget is spent doesn't reach the model, and raising the budget the docs describe moved that skill by +69.8 points [+53.7, +85.8], at $0.134 per run against $0.060.",
+    "blurb": "Does a reason written for a rule make Claude Code follow it? Four preregistered experiments say inconclusive, +0.2 points [-5.2, +5.7]. A long skill description that falls past the listing budget never reaches the model, and raising the budget moved that skill by +69.8 points [+53.7, +85.8].",
     "field": "ml",
     "group": "ml"
   }

@@ -1,42 +1,58 @@
 # What makes Claude Code follow its instructions
 
-Anyone who uses Claude Code ends up writing instructions for it, and there's plenty of advice about how to word them. Put it in capitals, say IMPORTANT, say you must, explain why. I wanted to know which of that changes what the agent does, so I ran four preregistered randomized experiments on Claude Code 2.1.303 with Sonnet 5.5 and scored every run with code instead of a model.
+Does explaining why a rule exists make Claude Code follow it? The advice for writing instructions is easy to find: put it in capitals, say IMPORTANT, say you must, explain why. I ran four preregistered randomized experiments on Claude Code 2.1.303 with Sonnet 5.5 to see which of that changes what the agent does. Code scored every run, not a model.
 
-Giving a reason came back inconclusive. No wording factor survives correction on average, though single rules do move in a post hoc look. For skills, the listing budget controls whether a description reaches the model. A long description on a never-used skill that sorts after the budget is spent doesn't arrive. The last study raised the budget, which also showed every other skill's description, and that skill went from a load rate of 0.292 to 0.990, +69.8 points [+53.7, +85.8].
+- **Reasons** came back inconclusive.
+- **Wording** has no factor that survives correction on average, though single rules do move in a post hoc look.
+- **Skills** have a listing budget that controls whether a description reaches the model. A long description on a never-used skill that sorts after the budget is spent doesn't arrive.
+
+The last study raised the budget, which also showed every other skill's description, and that skill went from a load rate of 0.292 to 0.990, +69.8 points [+53.7, +85.8].
 
 Every number here is on the [numbers page](results/NUMBERS.md) unless it links to its own report, and anything exploratory or post hoc says so. The [explorer](https://abhaymettu.github.io/because-study/) shows the rules, arms and transcripts behind the numbers, and the [paper](paper/because.pdf), [doi:10.5281/zenodo.23898121](https://doi.org/10.5281/zenodo.23898121), has the full methods.
 
-## Reasons came back inconclusive
+## A reason for the rule did not clearly help
 
-Explaining why is the advice the first study was built around. Anthropic's [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) gives that advice and says "Claude can generalize from the explanation." The older version of the idea is Langer, Blank and Chanowitz (1978), the copier study, where a "because" with no content worked for a small favor. That paradigm is contested, Folkes (1985) reports studies that did not replicate it, and I treated this as an analogue instead of a replication.
+The first study tests the advice to explain why. Anthropic's [prompting guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) gives that advice and says "Claude can generalize from the explanation." The older version of the idea is Langer, Blank and Chanowitz (1978), the copier study, where a "because" with no content worked for a small favor. That paradigm is contested, Folkes (1985) reports studies that did not replicate it, and I treated this as an analogue instead of a replication.
 
 Study 1 gave the agent coding tasks in two synthetic repos, 1,000 runs and 7,072 focal observations, with a `CLAUDE.md` holding a random mix of rules. Each rule's wording was drawn on its own, so a single file can compare a reason on one rule against no reason on the next.
 
-A reason written for the rule, the "real" arm, is +0.2 points [-5.2, +5.7] against a filler sentence of matched length. A placebo like "because that is just how this particular part of the project is" gets +1.1 [-1.2, +3.5]. The registered reading is the word inconclusive. Before the first run I set the bar for calling this a null at both upper bounds under 5 points, and the real arm reached 5.7, so I'm not calling it a null.
+A reason written for the rule, the "real" arm, is +0.2 points [-5.2, +5.7] against a filler sentence of matched length. A placebo like "because that is just how this particular part of the project is" gets +1.1 [-1.2, +3.5].
+
+The registered reading is the word inconclusive. Before the first run I set the bar for calling this a null at both upper bounds under 5 points, and the real arm reached 5.7, so I'm not calling it a null.
 
 Averaged across these nine rules, the 95% interval against filler stops at +5.7. Single rules are less certain. `final_no_first_person` reads +15.8, post hoc, and the prediction interval for a new rule is about plus or minus 12, [-11.6, +11.9], also post hoc. Simulated power at 5 points is 0.56 with a slope SD of 3 points across rules and 0.34 with 6, and anything smaller could easily go unseen.
 
-Real minus placebo is -0.9 [-5.6, +3.8]. It passes an equivalence test at 5 points, TOST p 0.040, a registered sensitivity check, and the pass is narrow. It fails at 4.5 (p 0.058, post hoc), and the same test passed 20% of the pre-freeze simulations with a true gap of 5, because ceilings shrink the gap it sees. The placebo effect from the copier study doesn't reproduce here.
+Real minus placebo is -0.9 [-5.6, +3.8]. It passes an equivalence test at 5 points, TOST p 0.040, a registered sensitivity check, and the pass is narrow.
 
-Also, this design scores literal compliance only, and the guide's claim is about generalizing past the literal rule, which I didn't test. The reason I wrote for `final_no_digits` is a voice assistant that stumbles over numerals, close to the guide's own text-to-speech example. It reads +2.9 post hoc, and all that says is whether digits showed up.
+It fails at 4.5 (p 0.058, post hoc), and the same test passed 20% of the pre-freeze simulations with a true gap of 5, because ceilings shrink the gap it sees. The placebo effect from the copier study doesn't reproduce here.
 
-## No wording factor survives correction on average
+This design scores literal compliance only, and the guide's claim is about generalizing past the literal rule, which I didn't test. The reason I wrote for `final_no_digits` is a voice assistant that stumbles over numerals, close to the guide's own text-to-speech example. It reads +2.9 post hoc, and all that says is whether digits showed up.
+
+## Capitals, IMPORTANT and the rest did not survive correction
 
 Capitals come nearest of the nine registered contrasts, at +2.5 points [+0.2, +4.9], raw p 0.039, Holm p 0.353.
 
-Single rules do move, in a look nobody registered, so all of this paragraph is exploratory and post hoc. Two of the 72 rule-by-level cells survive Holm, a worked example on `final_no_first_person` at +26.9 and `IMPORTANT:` on `reverse_imports` at +9.8. A worked example adds specification as well as form and has no length-matched control, so I wouldn't read +26.9 as form alone. Adding position, file length and user pressure makes 99 cells and five more survive, the largest being a user in a hurry on `one_blank` at -24.5. The [numbers page](results/NUMBERS.md) has the table.
+Single rules do move, in a look nobody registered, so everything below is exploratory and post hoc. Two of the 72 rule-by-level cells survive Holm, a worked example on `final_no_first_person` at +26.9 and `IMPORTANT:` on `reverse_imports` at +9.8.
 
-## With the description in view, a trigger list loads at least as well
+A worked example adds specification as well as form and has no length-matched control, so I wouldn't read +26.9 as form alone. Adding position, file length and user pressure makes 99 cells and five more survive, the largest being a user in a hurry on `one_blank` at -24.5. The [numbers page](results/NUMBERS.md) has the table.
 
-Study 2 moved to skills, where the agent decides whether to load one from a line of text. With the description in view, a trigger list ("Use when ...") loads a skill more often than one short sentence, +17.6 points [+6.3, +29.0], Holm p 0.023. That contrast pools libraries of 0 and 50 skills with 300-skill runs that have an early name, and those 300-skill runs hold 7 of the short sentence's 12 misses. Strictly below the budget it's +12.4 [+1.5, +23.2] in Study 2 and +3.5 [-10.0, +16.9] in Study 2b at 50 skills, both post hoc.
+## When the description is in view, a trigger list loads at least as well
+
+Study 2 moved to skills, where the agent decides whether to load one from a line of text. With the description in view, a trigger list ("Use when ...") loads a skill more often than one short sentence, +17.6 points [+6.3, +29.0], Holm p 0.023.
+
+That contrast pools libraries of 0 and 50 skills with 300-skill runs that have an early name, and those 300-skill runs hold 7 of the short sentence's 12 misses. Strictly below the budget it's +12.4 [+1.5, +23.2] in Study 2 and +3.5 [-10.0, +16.9] in Study 2b at 50 skills, both post hoc.
 
 "ALWAYS invoke" and a "Not for" clause showed nothing, but both sat at a limit. Trigger lists already loaded at 1.00 in those cells, and decoy prompts loaded a skill at a rate of 0.007. A ceiling and a floor can't show an effect, so this is no evidence that those wordings do nothing.
 
-## The listing budget decides what the model sees
+## The listing budget decides whether the model sees a description
 
 The [Claude Code skills docs](https://code.claude.com/docs/en/skills) already describe the limit. They say the budget scales at 1% of the model's context window, that descriptions get dropped starting with the skills you invoke least, and how to raise it. I read that page on 2026-11-02 and it isn't pinned to a version. I went to measure the rule behind it on 2.1.303, and what I found beyond the docs is the exact walk, the skip, the tie order and how much it costs you.
 
-If everything fits, every skill keeps its description. Otherwise bundled skills keep theirs, every other skill is charged for its bare name, and the rest sort by past use on the account, with ties in name order. Then the CLI walks that list once. A skill keeps its description if its length plus 2 fits in what's left, and if it doesn't, the walk skips it and keeps going, so a shorter description further down can still fit. In the pilot, `zz-timezone-audit` had 5 characters left at its turn and lost a description costing 20, and `zz-release-notes` had 60 left and kept one costing 23. The [full rule](docs/LISTING-MECHANISM.md) is in the repo, measured from captured requests with no model judgment.
+If everything fits, every skill keeps its description. Otherwise bundled skills keep theirs, every other skill is charged for its bare name, and the rest sort by past use on the account, with ties in name order.
+
+Then the CLI walks that list once. A skill keeps its description if its length plus 2 fits in what's left, and if it doesn't, the walk skips it and keeps going, so a shorter description further down can still fit.
+
+In the pilot, `zz-timezone-audit` had 5 characters left at its turn and lost a description costing 20, and `zz-release-notes` had 60 left and kept one costing 23. The [full rule](docs/LISTING-MECHANISM.md) is in the repo, measured from captured requests with no model judgment.
 
 The budget is `context_window * chars_per_token * 0.01` in the binary. I measured 30,000 characters on `claude-haiku-5-5` and `claude-sonnet-5-5`, and below 10,240 on `claude-sonnet-4-6`.
 
@@ -66,7 +82,9 @@ When the description is gone the agent mostly does the job with no skill, 0.721 
 
 ## Raising the budget brings the long description back
 
-That still left a gap, and I didn't find it myself. A hostile review by a fresh model session with no part in the build ([Review 3](docs/REVIEW-3-final.md), item S3) pointed out that no arm had ever changed the budget, so "past the budget" had always meant "300 skills". Study 2c's frozen registration came from that item. It has 384 runs at 300 skills with late names and no usage, and it sets the budget at the CLI's own 30,000 characters or at 100,000 through `SLASH_COMMAND_TOOL_CHAR_BUDGET`. The two wordings are the minimal sentence, a mean of 21 characters, and the trigger list, a mean of 140. Every raised run carried the description, and each cell has 96 runs.
+That still left a gap, and I didn't find it myself. A hostile review by a fresh model session with no part in the build ([Review 3](docs/REVIEW-3-final.md), item S3) pointed out that no arm had ever changed the budget, so "past the budget" had always meant "300 skills".
+
+Study 2c's frozen registration came from that item. It has 384 runs at 300 skills with late names and no usage, and it sets the budget at the CLI's own 30,000 characters or at 100,000 through `SLASH_COMMAND_TOOL_CHAR_BUDGET`. The two wordings are the minimal sentence, a mean of 21 characters, and the trigger list, a mean of 140. Every raised run carried the description, and each cell has 96 runs.
 
 | Load rate | Own budget | Raised |
 |---|---|---|
@@ -77,11 +95,11 @@ All four registered contrasts pass Holm. For the trigger list, raised minus the 
 
 It costs money. A run cost $0.134 with the budget raised, against $0.061 for minimal and $0.060 for the trigger list at the CLI's own budget, at API-equivalent prices. Raising the budget also shows every distractor's description, so this tests the budget, which is what you'd get if you raised it, and not the target's description alone.
 
-## Rule identity and having a rule, exploratory
+## Which rule matters more than how it is worded, exploratory
 
 Compliance across the nine rules runs from 0.09 to 0.93. I chose that band, since the pool rule kept rules at 0.10 to 0.95 in pilots and 42 of the 59 candidates sat at or above 0.95, so the range is there by construction. Rule identity isn't randomized, and it isn't a lever you can pull, because you write a rule to get that behavior. Having a rule adds 54.2 points [+33.1, +75.2] over having no rule, which is close to saying a rule works better than no rule.
 
-## What I'd do with this
+## What I would do with this
 
 This applies to new project skills, since no target had usage history and only project skills and built-ins loaded.
 
@@ -99,17 +117,28 @@ Code computes every verdict from the trace and the repo, and no model scores an 
 
 Each run gets a clean room, and I measured that instead of assuming it. [`make isolation`](docs/ISOLATION.md) scans the outgoing requests for my own instruction files and skill names, with a plain `claude -p` as the negative control. The same scan runs on every request of every run.
 
-Before computing any contrast I had three fresh model readers, with no arm labels, check 100 focal observations against the checkers. Each item showed the checker's verdict, so the agreement is anchored. They agree on 92 of 100, including one item a reader flagged. Seven are unclear and one disagrees, and those eight all turn on one question, whether a rule's "you write" reaches throwaway code that never lands in the repo. I wrote that decision down [before any contrast](docs/audit/report.md). An earlier blind audit found one checker fault, which I fixed before rescoring every run.
+Before computing any contrast I had three fresh model readers, with no arm labels, check 100 focal observations against the checkers. Each item showed the checker's verdict, so the agreement is anchored.
+
+They agree on 92 of 100, including one item a reader flagged. Seven are unclear and one disagrees, and those eight all turn on one question, whether a rule's "you write" reaches throwaway code that never lands in the repo. I wrote that decision down [before any contrast](docs/audit/report.md). An earlier blind audit found one checker fault, which I fixed before rescoring every run.
 
 `make replay` checks the harness, the checkers and the analyses with no subscription, 60 s on a fresh clone and 36 s after that, and it covers all four studies. `make reproduce` regenerates the registered results and the [numbers page](results/NUMBERS.md) from the raw traces in 24 s, while `make calibration` and `make robust` write their own files. `make rerun` repeats the runs into a fresh folder, and it needs Claude Code 2.1.303 and a subscription.
 
 ## What this doesn't settle
 
-This is one model on one CLI version, nine rules picked off the ceiling in pilots, and two synthetic repos. The preregistered tests are claims about rules like these. Nothing here describes a skill already in use. The `aa-` and `zz-` prefixes are artificial, the size of Study 2c's effect belongs to a library of this size and to `zz-` names with no usage, I wrote the skill targets, and the real reasons are plausible rationales the agent can't check. The listing sizes belong to this library of 81 to 675 character descriptions, and the rule is a fact about 2.1.303 and can change with any release. I also ran the first study's design on Haiku and read it for sign only. Real against filler is -0.9 [-5.2, +3.4] and placebo against filler is +0.3 [-3.3, +3.9]. The signs are mixed, and sign is all this batch is read for.
+This is one model on one CLI version, nine rules picked off the ceiling in pilots, and two synthetic repos. The preregistered tests are claims about rules like these. Nothing here describes a skill already in use.
+
+- The `aa-` and `zz-` prefixes are artificial.
+- The size of Study 2c's effect belongs to a library of this size and to `zz-` names with no usage.
+- I wrote the skill targets, and the real reasons are plausible rationales the agent can't check.
+- The listing sizes belong to this library of 81 to 675 character descriptions, and the rule is a fact about 2.1.303 and can change with any release.
+
+I also ran the first study's design on Haiku and read it for sign only. Real against filler is -0.9 [-5.2, +3.4] and placebo against filler is +0.3 [-3.3, +3.9]. The signs are mixed, and sign is all this batch is read for.
 
 You can inspect the git record in the repo, the tags and commit dates, and an author can set those. The work ran in a private repo whose old commits still hold identifiers awaiting removal, so GitHub's activity log and Actions times for the Study 2c freeze can't be inspected publicly, and the public repo was created after the runs. [`docs/TIMING.md`](docs/TIMING.md) has a self-reported copy of those entries, [`batch.log`](data/study2c/batch.log) is my own record too, and I used no timestamping service.
 
-I rewrote the history once before the public repo existed, to remove account and device identifiers from the sample captures, so the first three tags' hashes changed. By my own check the preregistration files hash to the same git blobs at the new tags. I also fixed a bug in the frozen analysis after Study 2's first printout, added registered secondaries after reading the family results, and Study 2b stopped 41 runs short on its registered quota stop. Most exploratory analyses the first registration lists weren't run. All of it is in the [deviations log](docs/DEVIATIONS.md).
+I rewrote the history once before the public repo existed, to remove account and device identifiers from the sample captures, so the first three tags' hashes changed. By my own check the preregistration files hash to the same git blobs at the new tags.
+
+I also fixed a bug in the frozen analysis after Study 2's first printout, added registered secondaries after reading the family results, and Study 2b stopped 41 runs short on its registered quota stop. Most exploratory analyses the first registration lists weren't run. All of it is in the [deviations log](docs/DEVIATIONS.md).
 
 ## Prior work
 
