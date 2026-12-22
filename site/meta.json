@@ -36,7 +36,7 @@
       "command": "make reproduce"
     },
     {
-      "label": "runs where the listing rule predicts whether the target kept its description, no agent, a check nobody registered",
+      "label": "captured listings where the rule predicts whether the target kept its description, no agent, a check nobody registered; the outcome analyses use 1,516 of these runs",
       "value": "1,519 of 1,519",
       "command": "make setup && .venv/bin/python -m analysis.listing_check data/study2 data/study2b data/study2c"
     }

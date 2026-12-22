@@ -62,7 +62,7 @@ A replay of the rule predicts all 4,915 listing entries I compared. You can't re
 .venv/bin/python -m analysis.listing_check data/study2 data/study2b data/study2c
 ```
 
-It predicts whether each run's target kept its description and compares that with what the run's capture recorded, and it's right in all 1,519 runs of the three skill studies. It uses the manifests, the fixtures, the stored widths of the bundled skills, the run times in each `batch.log` and the usage the account held when each batch began. With no usage counted it gets 583 of 600, 426 of 535 and 361 of 384. Nobody registered this check.
+It predicts whether each run's target kept its description and compares that with what the run's capture recorded, and it's right for all 1,519 captured listings of the three skill studies (600, 535 and 384). The outcome analyses use 1,516 of those runs (598, 534 and 384), because the leak scan excluded three. It uses the manifests, the fixtures, the stored widths of the bundled skills, the run times in each `batch.log` and the usage the account held when each batch began. With no usage counted it gets 583 of 600, 426 of 535 and 361 of 384. Nobody registered this check.
 
 The scope is narrow. What loses its description is a long description on a never-used skill that sorts after the budget is spent. At 300 skills early names and used skills keep theirs, and in Study 2 every wording with an `aa-` name reached the model in 1.000 of runs.
 
@@ -115,7 +115,7 @@ The design is a split-plot factorial. Each run is one `claude -p` on one task, w
 
 Code computes every verdict from the trace and the repo, and no model scores an outcome. Naming the rule in the prompt gives 0.653 (n 72) against 0.038 (n 1856) with no rule, so the assay can detect a large change, and a contrast that size says nothing about sensitivity at 5 points. The false positive rate of the registered test is 0.053 over 1000 simulations on the real assignment.
 
-Each run gets a clean room, and I measured that instead of assuming it. [`make isolation`](docs/ISOLATION.md) scans the outgoing requests for my own instruction files and skill names, with a plain `claude -p` as the negative control. The same scan runs on every request of every run.
+Each run starts in its own folder with my own configuration left out, and I checked the requests for leaks. [`make isolation`](docs/ISOLATION.md) scans the outgoing requests for my own instruction files and skill names, with a plain `claude -p` as the negative control. The same scan runs on every request of every run. It flagged three runs of the skill studies, two in Study 2 and one in Study 2b, and I left those out. The one in Study 2b was a false positive on a public skill's text. The scan can only find the strings it looks for.
 
 Before computing any contrast I had three fresh model readers, with no arm labels, check 100 focal observations against the checkers. Each item showed the checker's verdict, so the agreement is anchored.
 

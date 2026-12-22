@@ -67,7 +67,7 @@ A replay of this rule predicts all 4,915 listing entries I compared, with no mod
 .venv/bin/python -m analysis.listing_check data/study2 data/study2b data/study2c
 ```
 
-It predicts whether each run's target kept its description and compares that with what the run's capture recorded. It is right in all 1,519 runs (600, 535 and 384), with no agent, and nobody registered it. It uses the manifests, the fixtures, the bundled skills' widths in `results/listing_mechanism.json`, the run times in each `batch.log`, and the usage the account held when each batch began. With no usage counted it gets 583, 426 and 361. It takes the budget as given, 30,000 or the run's raised value, and only the live command measures that. The 1,519 include the three runs the leak scan excluded from the analyses.
+It predicts whether each run's target kept its description and compares that with what the run's capture recorded. It is right for all 1,519 captured listings (600, 535 and 384), with no agent, and nobody registered it. The outcome analyses use 1,516 of those runs (598, 534 and 384), after the leak scan excluded three. It uses the manifests, the fixtures, the bundled skills' widths in `results/listing_mechanism.json`, the run times in each `batch.log`, and the usage the account held when each batch began. With no usage counted it gets 583, 426 and 361. It takes the budget as given, 30,000 or the run's raised value, and only the live command measures that. The 1,519 include the three runs the leak scan excluded from the analyses.
 
 What loses its description is a long description on a never-used skill that sorts after the budget is spent. At 300 skills, early names and used skills keep theirs. In Study 2 at 300 skills, every wording with an `aa-` name reached the model in 1.000 of runs. With a `zz-` name, the short sentence reached it in 0.645 and the four long wordings in 0.000.
 
@@ -149,7 +149,7 @@ This took 24 s on a fresh clone. It does not regenerate every file in `results/`
 
 ## Point the harness at your own agent
 
-`harness/agent_run.py` runs one agent in a clean room and captures every request. To test another agent, pass `command` and `read_stream` in `opts`:
+`harness/agent_run.py` runs one agent in its own folder, without your configuration, and captures every request. To test another agent, pass `command` and `read_stream` in `opts`:
 
 ```python
 def my_command(prompt, model, effort, max_turns, tools):
