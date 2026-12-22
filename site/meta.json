@@ -2,7 +2,7 @@
   "kind": "project",
   "title": "because",
   "slug": "because",
-  "gist": "Does explaining why a rule exists make Claude Code follow it? Preregistered experiments on the usual instruction advice, and on how skill descriptions reach the model.",
+  "gist": "What changes whether Claude Code follows its instructions? Preregistered experiments on the usual instruction advice, and on how skill descriptions reach the model.",
   "summary": "Tells you which edits to a CLAUDE.md or a skill description change what Claude Code does, with the data, the checkers and the harness to rerun them.",
   "repo": "https://github.com/abhaymettu/because-study",
   "hero_image": {
@@ -57,8 +57,8 @@
   ],
   "site": {
     "eyebrow": "Preregistered experiments · four studies · Claude Code 2.1.303 · MIT",
-    "card": "Giving the reason moved rule-following by +0.2 points [-5.2, +5.7].",
-    "blurb": "Does a reason written for a rule make Claude Code follow it? Four preregistered experiments say inconclusive, +0.2 points [-5.2, +5.7]. A long skill description that falls past the listing budget never reaches the model, and raising the budget moved that skill by +69.8 points [+53.7, +85.8].",
+    "card": "Raising the listing budget took a skill's load rate from 0.292 to 0.990.",
+    "blurb": "A skill description that falls past Claude Code's listing budget never reaches the model. In a preregistered experiment, raising the budget took the load rate for long descriptions from 0.292 to 0.990, +69.8 points [+53.7, +85.8]. Three more experiments cover reasons, capitals and other wording.",
     "field": "ml",
     "group": "ml"
   }

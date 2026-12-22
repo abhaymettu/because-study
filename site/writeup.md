@@ -1,10 +1,10 @@
 # What makes Claude Code follow its instructions
 
-Does explaining why a rule exists make Claude Code follow it? The advice for writing instructions is easy to find: put it in capitals, say IMPORTANT, say you must, explain why. I ran four preregistered randomized experiments on Claude Code 2.1.303 with Sonnet 5.5 to see which of that changes what the agent does. Code scored every run, not a model.
+What changes whether Claude Code follows its instructions? The advice for writing instructions is easy to find: put it in capitals, say IMPORTANT, say you must, explain why. I ran four preregistered randomized experiments on Claude Code 2.1.303 with Sonnet 5.5 to see which of that changes what the agent does. Code scored every run, not a model.
 
-- **Reasons** came back inconclusive.
-- **Wording** has no factor that survives correction on average, though single rules do move in a post hoc look.
 - **Skills** have a listing budget that controls whether a description reaches the model. A long description on a never-used skill that sorts after the budget is spent doesn't arrive.
+- **Wording** has no factor that survives correction on average, though single rules do move in a post hoc look.
+- **Reasons** came back inconclusive.
 
 The last study raised the budget, which also showed every other skill's description, and that skill went from a load rate of 0.292 to 0.990, +69.8 points [+53.7, +85.8].
 
