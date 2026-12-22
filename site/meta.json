@@ -57,6 +57,7 @@
   ],
   "site": {
     "eyebrow": "Preregistered experiments · four studies · Claude Code 2.1.303 · MIT",
+    "card": "Giving the reason moved rule-following by +0.2 points [-5.2, +5.7].",
     "blurb": "Does a reason written for a rule make Claude Code follow it? Four preregistered experiments say inconclusive, +0.2 points [-5.2, +5.7]. A long skill description that falls past the listing budget never reaches the model, and raising the budget moved that skill by +69.8 points [+53.7, +85.8].",
     "field": "ml",
     "group": "ml"
